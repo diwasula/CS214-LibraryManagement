@@ -1,0 +1,100 @@
+#include "BookArray.h"
+#include "BookMap.h"
+
+int main() {
+    library librarySystem;
+
+    int choice;
+
+    while (true) {
+        cout <<"======================================" <<endl;
+        cout << "WELCOME TO LIBRARY MANAGER\n";
+        cout << "[1] Add" <<endl;
+        cout << "[2] Delete" << endl;
+        cout << "[3] Edit" << endl;
+        cout << "[4] Search"<<endl;
+        cout << "[5] Display All Books" <<endl;
+        cout << "[6] Exit\n\n" ;
+
+        cout << "Choose an option: ";
+        cin>> choice;
+        cin.ignore();
+        cout <<"======================================"<<endl;
+
+        switch (choice) {
+        case 1:
+            cout<<"Add a new book\n----------------------------"<< endl;
+            librarySystem.AddBook();
+            break;
+
+        case 2:
+            int removeChoice;
+            cout << "1- A single book" << endl;
+            cout <<"2- All the books\n"<<endl;
+
+            cout <<"what you want to delete? " << endl;
+            cin>> removeChoice;
+            cin.ignore();
+
+            switch (removeChoice) {
+            case 1:
+                librarySystem.RemoveBook();
+                break;
+
+            case 2:
+                librarySystem.ClearBooks();
+                break;
+            }
+            break;
+        case 3:
+            int editChoice;
+
+            cout << "[1] Edit Title" <<endl;
+            cout << "[2] Edit Author" <<endl;
+            cout << "[3] Edit Year" << endl;
+            cout << "[4] Edit Publisher" << endl;
+            cout<< "[5] Edit ISBN\n"<< endl;
+
+            cout << "What you want to edit?" << endl;
+            cin >>editChoice;
+            cin.ignore();
+
+            switch (editChoice) {
+            case 1:
+                librarySystem.EditBookTitle();
+                break;
+
+            case 2:
+                librarySystem.EditBookAuthor();
+                break;
+
+            case 3:
+                librarySystem.EditBookYear();
+                break;
+
+            case 4:
+                librarySystem.EditBookPublisher();
+                break;
+            case 5:
+                librarySystem.EditBookISBN();
+                break;
+            }
+            break;
+
+        case 4:
+            librarySystem.SearchBook();
+            break;
+
+        case 5:
+            librarySystem.DisplayBooks();
+            break;
+
+        case 6:
+            cout<< "Thank you for using our LIBRARY"<< endl;
+        }
+        if (choice== 6) {
+            break;
+        }
+    }
+    return 0;
+}
